@@ -1,0 +1,313 @@
+/* ==========================================================================
+   MONOLITH® Global Base, Reset, Film Grain, Lenis & Accessibility
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 163, 61, 0.38) var(--bg-void);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  overflow-x: clip;
+  min-height: 100svh;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-cinema-cursor,
+  body.has-cinema-cursor a,
+  body.has-cinema-cursor button,
+  body.has-cinema-cursor [role='button'],
+  body.has-cinema-cursor input,
+  body.has-cinema-cursor textarea,
+  body.has-cinema-cursor select {
+    cursor: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 163, 61, 0.32);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 163, 61, 0.65);
+}
+
+::selection {
+  background: var(--accent-tungsten);
+  color: var(--bg-void);
+}
+
+img,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent-tungsten);
+  outline-offset: 3px;
+}
+
+/* Shared Structural Primitives */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.mono-label--amber {
+  color: var(--accent-tungsten);
+}
+
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 116, 'wght' 800;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.cinema-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+/* Film Sprocket / Corner Reticle Marks */
+.frame-corner {
+  position: relative;
+}
+
+.frame-corner::before,
+.frame-corner::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 3;
+  border-color: rgba(242, 239, 233, 0.36);
+  border-style: solid;
+}
+
+.frame-corner::before {
+  top: 10px;
+  left: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.frame-corner::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 1px 1px 0;
+}
+
+/* Primary Cinematic Button Styles */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.92rem 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--accent-tungsten);
+  color: var(--bg-void);
+  border: 1px solid var(--accent-tungsten);
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-cinema), background-color 0.35s var(--ease-cinema),
+    color 0.35s var(--ease-cinema);
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--ease-cinema);
+}
+
+.btn-primary:hover {
+  background: var(--accent-tungsten-bright);
+  transform: translateY(-2px);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-ghost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.92rem 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  background: rgba(9, 9, 11, 0.42);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.35s var(--ease-cinema), color 0.35s var(--ease-cinema),
+    background-color 0.35s var(--ease-cinema), transform 0.35s var(--ease-cinema);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-tungsten);
+  color: var(--accent-tungsten-bright);
+  background: rgba(232, 163, 61, 0.08);
+  transform: translateY(-2px);
+}
+
+/* SplitText mask helper */
+.split-line-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Film Grain & Optical Vignette Overlay */
+.film-grain-layer {
+  position: fixed;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.048;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: grainShift 0.55s steps(4) infinite;
+}
+
+.film-vignette-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-grain) - 1);
+  background: radial-gradient(
+    ellipse 86% 78% at 50% 48%,
+    transparent 45%,
+    rgba(3, 3, 4, 0.52) 84%,
+    rgba(3, 3, 4, 0.82) 100%
+  );
+}
+
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1.5%); }
+  50% { transform: translate(1.5%, -2%); }
+  75% { transform: translate(-1%, -1.5%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Reduced Motion Respect (manual toggle OR OS preference) */
+html.is-reduced-motion .film-grain-layer {
+  animation: none;
+  opacity: 0.02;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain-layer {
+    animation: none;
+    opacity: 0.02;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

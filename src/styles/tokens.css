@@ -1,0 +1,79 @@
+/* ==========================================================================
+   MONOLITH® Design System Tokens — 70mm Anamorphic Obsidian & Tungsten
+   Edit these CSS custom properties to re-grade the entire site in seconds.
+   ========================================================================== */
+
+:root {
+  /* Core Cinema Surfaces */
+  --bg-void: #050506;
+  --bg-base: #09090b;
+  --bg-surface: #111215;
+  --bg-elevated: #17181c;
+  --bg-glass: rgba(12, 13, 16, 0.72);
+  --bg-glass-heavy: rgba(7, 7, 9, 0.92);
+
+  /* Nitrate & Silver Ink Hierarchy */
+  --text-primary: #f2efe9;
+  --text-secondary: #bab4aa;
+  --text-muted: #7f7a72;
+  --text-dim: #4c4944;
+
+  /* 70mm Tungsten & Anamorphic Optical Accents */
+  --accent-tungsten: #e8a33d;
+  --accent-tungsten-bright: #f5c36d;
+  --accent-tungsten-soft: rgba(232, 163, 61, 0.14);
+  --accent-flare: #73adc7;
+  --accent-flare-soft: rgba(115, 173, 199, 0.16);
+
+  /* Precision Hairlines */
+  --border-hairline: rgba(242, 239, 233, 0.11);
+  --border-strong: rgba(242, 239, 233, 0.24);
+  --border-tungsten: rgba(232, 163, 61, 0.42);
+
+  /* Status & Radar Ring Colors (muted optical cinema grades) */
+  --ring-adopt: #e8a33d;
+  --ring-trial: #73adc7;
+  --ring-assess: #c8c1b4;
+  --ring-hold: #7f6b58;
+
+  /* Typography Families */
+  --font-display: 'Archivo', 'Space Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-micro: clamp(0.65rem, 0.62rem + 0.15vw, 0.72rem);
+  --text-caption: clamp(0.74rem, 0.7rem + 0.18vw, 0.82rem);
+  --text-body: clamp(0.95rem, 0.9rem + 0.22vw, 1.08rem);
+  --text-lead: clamp(1.15rem, 1.02rem + 0.6vw, 1.55rem);
+  --text-h3: clamp(1.35rem, 1.15rem + 0.95vw, 2.15rem);
+  --text-h2: clamp(2.15rem, 1.45rem + 3.2vw, 4.75rem);
+  --text-h1: clamp(3rem, 1.8rem + 7.2vw, 8.8rem);
+
+  /* Spacing & Layout */
+  --gutter: clamp(1.25rem, 3.8vw, 4.25rem);
+  --max-width: 1520px;
+  --hud-height: 72px;
+  --letterbox-bar: clamp(22px, 5.2vh, 56px);
+
+  /* Cinema Easing Curves */
+  --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-shutter: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-lens: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Radii (crisp architectural film frames) */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  /* Z-Index Strata */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-hud: 60;
+  --z-menu: 90;
+  --z-drawer: 110;
+  --z-grain: 140;
+  --z-preloader: 200;
+  --z-cursor: 240;
+}

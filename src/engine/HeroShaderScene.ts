@@ -265,14 +265,14 @@ export function createHeroShaderScene({
   };
   canvas.addEventListener('webglcontextlost', onContextLost);
 
-  const clock = new THREE.Clock();
+  const startTime = performance.now();
 
   const renderFrame = () => {
     if (disposed) return;
     rafId = requestAnimationFrame(renderFrame);
     if (!visible) return;
 
-    const t = clock.getElapsedTime();
+    const t = (performance.now() - startTime) * 0.001;
     const speed = reducedMotion ? 0.12 : 1;
 
     currentScroll += (targetScroll - currentScroll) * 0.08;

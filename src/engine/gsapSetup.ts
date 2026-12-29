@@ -45,4 +45,10 @@ export function prefersReducedMotion(): boolean {
   );
 }
 
+// Register immediately at module load so every child effect has ScrollTrigger,
+// DrawSVGPlugin, Flip, SplitText, ScrambleTextPlugin, and CustomEase ready.
+if (typeof window !== 'undefined') {
+  initGsap();
+}
+
 export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin, Flip, ScrambleTextPlugin, CustomEase };

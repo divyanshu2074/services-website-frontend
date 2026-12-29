@@ -11,7 +11,9 @@ export function CinemaCursor({ enabled }: CinemaCursorProps) {
   const labelRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const canHover =
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      window.innerWidth > 768;
     if (!enabled || !canHover) {
       document.body.classList.remove('has-cinema-cursor');
       return;

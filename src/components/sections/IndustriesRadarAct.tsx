@@ -313,7 +313,13 @@ export function IndustriesRadarAct({ reducedMotion, onSelectCase }: IndustriesRa
                   type="button"
                   className={`industry-tab ${ringFilter === r ? 'is-active' : ''}`}
                   style={{ padding: '0.42rem 0.78rem' }}
-                  onClick={() => setRingFilter(r)}
+                  onClick={() => {
+                    setRingFilter(r);
+                    if (r !== 'ALL' && selectedBlip.ring !== r) {
+                      const firstMatch = RADAR_BLIPS.find((b) => b.ring === r);
+                      if (firstMatch) setSelectedBlip(firstMatch);
+                    }
+                  }}
                 >
                   {r}
                 </button>

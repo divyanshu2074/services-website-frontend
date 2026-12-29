@@ -236,8 +236,8 @@
 }
 
 .cinema-cursor.is-labeled {
-  width: 96px;
-  height: 96px;
+  width: 112px;
+  height: 112px;
   background: var(--accent-tungsten);
   border-color: var(--accent-tungsten);
 }
@@ -250,7 +250,7 @@
   opacity: 0;
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none), (pointer: coarse), (max-width: 768px) {
   .cinema-cursor,
   .cinema-cursor__dot {
     display: none !important;
@@ -279,6 +279,12 @@
 
 .cinema-hud.is-scrolled {
   background: rgba(7, 7, 9, 0.84);
+  border-bottom-color: var(--border-hairline);
+}
+
+.cinema-hud.is-menu-open {
+  z-index: calc(var(--z-menu) + 5);
+  background: rgba(6, 6, 8, 0.94);
   border-bottom-color: var(--border-hairline);
 }
 
@@ -373,6 +379,8 @@
   text-transform: uppercase;
   background: var(--accent-tungsten);
   color: var(--bg-void);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color 0.25s, transform 0.25s;
 }
 
@@ -406,11 +414,16 @@
   font-size: 0.58rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-primary);
+  background: rgba(6, 6, 8, 0.88);
+  border: 1px solid var(--border-hairline);
+  padding: 0.22rem 0.52rem;
+  backdrop-filter: blur(8px);
   opacity: 0;
   transform: translateX(6px);
-  transition: opacity 0.25s, transform 0.25s, color 0.25s;
+  transition: opacity 0.22s, transform 0.22s, color 0.22s, border-color 0.22s;
   pointer-events: none;
+  white-space: nowrap;
 }
 
 .chapter-rail__tick {
@@ -421,17 +434,18 @@
 }
 
 .chapter-rail__btn:hover .chapter-rail__label,
-.chapter-rail__btn.is-active .chapter-rail__label {
+.chapter-rail__btn:focus-visible .chapter-rail__label {
   opacity: 1;
   transform: translateX(0);
 }
 
 .chapter-rail__btn.is-active .chapter-rail__label {
   color: var(--accent-tungsten);
+  border-color: var(--border-tungsten);
 }
 
 .chapter-rail__btn.is-active .chapter-rail__tick {
-  width: 28px;
+  width: 26px;
   background: var(--accent-tungsten);
 }
 
@@ -2055,8 +2069,34 @@
     display: none;
   }
 
+  .cinema-hud__right {
+    gap: 0.32rem;
+  }
+
+  .hud-pill-btn {
+    padding: 0.48rem 0.56rem;
+    border-color: var(--border-hairline);
+    color: var(--text-primary);
+  }
+
   .hud-pill-btn span {
     display: none;
+  }
+
+  #btn-toggle-motion {
+    display: none;
+  }
+
+  .hud-cta {
+    margin-left: 0.15rem;
+    padding: 0.52rem 0.78rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+
+  .act-hero__title {
+    font-size: clamp(2.15rem, 10.6vw, 3.25rem);
+    max-width: 100%;
   }
 
   .act-capabilities__track {

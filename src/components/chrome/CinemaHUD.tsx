@@ -56,7 +56,7 @@ export function CinemaHUD({
         />
       </div>
 
-      <header className={`cinema-hud ${scrolled ? 'is-scrolled' : ''}`}>
+      <header className={`cinema-hud ${scrolled ? 'is-scrolled' : ''} ${menuOpen ? 'is-menu-open' : ''}`}>
         <div className="cinema-hud__left">
           <a
             href="#act-hero"

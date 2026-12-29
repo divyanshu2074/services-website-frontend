@@ -110,7 +110,8 @@ export function HeroAct({ introDone, reducedMotion, onOpenBrief }: HeroActProps)
     const ctx = gsap.context(() => {
       const lines = titleRef.current?.querySelectorAll('.act-hero__title-inner');
       if (lines && lines.length > 0) {
-        const split = new SplitText(lines, { type: 'chars' });
+        const split = new SplitText(lines, { type: 'words,chars' });
+        gsap.set(split.words, { display: 'inline-block', whiteSpace: 'nowrap' });
         gsap.fromTo(
           split.chars,
           { yPercent: 118, opacity: 0, rotateX: -28 },

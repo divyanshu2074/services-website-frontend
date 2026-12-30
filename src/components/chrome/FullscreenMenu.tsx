@@ -11,7 +11,7 @@ import caseMobility from '../../assets/cinema/case-mobility.jpg';
 import heroMonolith from '../../assets/cinema/hero-monolith.jpg';
 import { SITE_CONFIG } from '../../data/siteConfig';
 import { gsap } from '../../engine/gsapSetup';
-import { lockScroll, scrollToTarget } from '../../engine/smoothScroll';
+import { lockScroll } from '../../engine/smoothScroll';
 import { soundscape } from '../../engine/soundscape';
 
 const PREVIEW_MAP: Record<string, string> = {
@@ -78,7 +78,7 @@ export function FullscreenMenu({ open, activeChapterId, onClose, onOpenBrief }: 
         <div className="mono-label mono-label--amber" style={{ marginBottom: '1rem' }}>
           FEATURE INDEX — 10 ACTS
         </div>
-        {SITE_CONFIG.chapters.map((chapter) => (
+        {SITE_CONFIG.chapters.map((chapter, idx) => (
           <button
             key={chapter.id}
             type="button"
@@ -89,7 +89,9 @@ export function FullscreenMenu({ open, activeChapterId, onClose, onOpenBrief }: 
             }}
             onClick={() => {
               onClose();
-              window.setTimeout(() => scrollToTarget(`#${chapter.id}`), 120);
+              const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+              const pct = idx === 0 ? 0.015 : Math.min(0.985, idx / SITE_CONFIG.chapters.length + 0.025);
+              window.setTimeout(() => window.scrollTo({ top: Math.round(pct * maxScroll), behavior: 'smooth' }), 80);
             }}
             data-cursor="JUMP"
           >

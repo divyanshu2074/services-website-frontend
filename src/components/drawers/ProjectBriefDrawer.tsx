@@ -2,6 +2,7 @@ import { CheckCircle2, Send, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { SERVICES_DATA } from '../../data/services';
 import { SITE_CONFIG } from '../../data/siteConfig';
+import { eggStore } from '../../engine/easterEggStore';
 import { gsap } from '../../engine/gsapSetup';
 import { lockScroll } from '../../engine/smoothScroll';
 import { soundscape } from '../../engine/soundscape';
@@ -75,6 +76,9 @@ export function ProjectBriefDrawer({
     if (Object.keys(nextErrors).length > 0) return;
 
     soundscape.playShutterTick(1.4);
+    if (/easter\s*egg|magic/i.test(brief)) {
+      eggStore.unlock('egg-hud-15');
+    }
     setSubmitted(true);
   };
 

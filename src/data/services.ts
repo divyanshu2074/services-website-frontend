@@ -83,8 +83,8 @@ export const SERVICES_DATA: ServiceCapability[] = [
     image: capModernization,
     visualType: 'image',
     duration: '12–28 WKS',
-    outcomeMetric: '0',
-    outcomeLabel: 'Unplanned downtime hours during cutover',
+    outcomeMetric: '0 hrs',
+    outcomeLabel: 'Unplanned downtime during cutover',
     deliverables: [
       'Domain decomposition & bounded-context maps',
       'Shadow-traffic parity verification harnesses',

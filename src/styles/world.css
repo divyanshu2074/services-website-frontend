@@ -102,8 +102,11 @@
   position: relative;
   z-index: 4;
   text-align: center;
-  max-width: 680px;
-  padding: 2rem;
+  width: min(94vw, 960px);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .fp-intro__studio-line {
@@ -117,10 +120,10 @@
 
 .fp-intro__title {
   font-family: var(--font-display);
-  font-variation-settings: 'wdth' 125, 'wght' 850;
-  font-size: clamp(3rem, 9.5vw, 7.2rem);
-  letter-spacing: 0.18em;
-  text-indent: 0.18em;
+  font-variation-settings: 'wdth' 122, 'wght' 850;
+  font-size: clamp(2.6rem, 8.6vw, 6.6rem);
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
   line-height: 0.94;
   color: var(--text-primary);
   text-shadow: 0 12px 48px rgba(0, 0, 0, 0.85);
